@@ -37,6 +37,8 @@ if [ -n "$CONTAINER_ID" ]; then
     source /opt/ros/jazzy/setup.bash
     source /opt/ros/jazzy/local_setup.bash
     export ROS_DOMAIN_ID=41
+
+    export GZ_IP=127.0.0.1
 else
     export PYENV_ROOT="$HOME/.pyenv"
     [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
@@ -49,5 +51,7 @@ fi
 
 #Rust for esp variables
 . $HOME/export-esp.sh
+
+export PATH="$HOME/.local/bin:$PATH"
 
 fastfetch

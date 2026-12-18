@@ -20,7 +20,7 @@ require("theme")
 -- `exec-once` -> run once, on compositor start.
 hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
-    hl.exec_cmd("waypaper --restore")
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("qs")
 end)

@@ -65,6 +65,14 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("hyprshot -m region"))
 
+-- Japanese input setup
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("fcitx5 -d")
+end)
+
 -------------------------
 ---- TRACKPAD TOGGLE ----
 -------------------------
