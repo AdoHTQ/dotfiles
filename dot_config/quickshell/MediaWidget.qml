@@ -171,6 +171,14 @@ Item {
         onTriggered: cava.running = true
     }
 
+    // Retries cava if it failed to start, e.g. because the audio server
+    // or the default sink's monitor wasn't available yet.
+    Timer {
+        id: cavaRestartDelay
+        interval: 2000
+        onTriggered: cava.running = true
+    }
+
     Component.onCompleted: {
         cavaConfigFile.setText(
             "[general]\n" +
@@ -209,6 +217,7 @@ Item {
         onExited: (exitCode, exitStatus) => {
             if (exitCode !== 0) {
                 root.cavaFailed = true;
+                cavaRestartDelay.start();
                 console.warn("[cava] exited with code", exitCode,
                     "-- run `cava -p " + cavaConfigFile.path + "` in a terminal to see why " +
                     "(most likely: cava isn't installed, e.g. `pacman -S cava`).");
